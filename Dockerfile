@@ -3,8 +3,8 @@ ARG WINE_VERSION=10.19
 FROM scratch AS wine-10.19
 ADD --checksum=sha256:68e0f615621f55c63cfc45c5b5fddca8bdd86de0816a02d51ff7e26a979230d2 https://github.com/Kron4ek/Wine-Builds/releases/download/10.19/wine-10.19-staging-tkg-amd64-wow64.tar.xz /wine.tar.xz
 
-FROM scratch AS wine-11.20
-ADD --checksum=sha256:fac3cabfb094b109f45ca6ee16eda43621b843c283243ea7e011dda581468744 https://github.com/Kron4ek/Wine-Builds/releases/download/11.20/wine-11.20-staging-tkg-amd64-wow64.tar.xz /wine.tar.xz
+FROM scratch AS wine-11.19
+ADD --checksum=sha256:c6a67b5c4629a72a340d6507e4ab5250ffd96eecb924ecfe4806e8f559160944 https://github.com/Kron4ek/Wine-Builds/releases/download/11.19/wine-11.19-staging-tkg-amd64-wow64.tar.xz /wine.tar.xz
 
 FROM wine-${WINE_VERSION} AS archive
 FROM scratch AS box64
@@ -18,7 +18,7 @@ LABEL org.opencontainers.image.source="https://github.com/astroneer-cluster/astr
       org.opencontainers.image.version=$WINE_VERSION
 RUN --mount=type=bind,from=archive,source=/wine.tar.xz,target=/tmp/wine.tar.xz \
     apt-get update && apt-get install -y --no-install-recommends \
-        ca-certificates libfreetype6 libfontconfig1 libvulkan1 libgnutls30t64 libunwind8 libx11-6 libxext6 xz-utils \
+        ca-certificates libfreetype6 libfontconfig1 libvulkan1 libusb-1.0-0 libudev1 libgnutls30t64 libunwind8 libx11-6 libxext6 xz-utils \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir /opt/wine \
     && tar -xJf /tmp/wine.tar.xz --strip-components=1 -C /opt/wine \

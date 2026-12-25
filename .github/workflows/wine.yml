@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        wine: ['10.19', '11.20']
+        wine: ['10.19', '11.19']
         platform:
           - arch: amd64
             runner: ubuntu-24.04
@@ -61,7 +61,7 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          for version in 10.19 11.20; do
+          for version in 10.19 11.19; do
             source="$IMAGE:build-$GITHUB_RUN_ID-$version"
             ref="$IMAGE:$version-$GITHUB_SHA"
             docker buildx imagetools create -t "$ref" "$source-amd64" "$source-arm64"
