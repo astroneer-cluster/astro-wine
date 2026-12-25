@@ -18,7 +18,7 @@ LABEL org.opencontainers.image.source="https://github.com/astroneer-cluster/astr
       org.opencontainers.image.version=$WINE_VERSION
 RUN --mount=type=bind,from=archive,source=/wine.tar.xz,target=/tmp/wine.tar.xz \
     apt-get update && apt-get install -y --no-install-recommends \
-        ca-certificates libgnutls30t64 libunwind8 libx11-6 libxext6 xz-utils \
+        ca-certificates libfreetype6 libfontconfig1 libvulkan1 libgnutls30t64 libunwind8 libx11-6 libxext6 xz-utils \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir /opt/wine \
     && tar -xJf /tmp/wine.tar.xz --strip-components=1 -C /opt/wine \
