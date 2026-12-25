@@ -14,8 +14,9 @@ docker run --rm --network none --user nobody \
     "${wine[@]}" --version | grep -F "wine-$1."
     echo "Initializing prefix"
     "${wine[@]}" wineboot
-    echo "Checking registry"
-    test -s "$WINEPREFIX/system.reg"
     echo "Running Windows command"
     "${wine[@]}" cmd /c echo astro-wine-ready | grep -F astro-wine-ready
+    echo "Waiting for Wine to flush the registry"
+    "${wine[@]:0:${#wine[@]}-1}" /opt/wine/bin/wineserver -w
+    test -s "$WINEPREFIX/system.reg"
 ' check "$version"
