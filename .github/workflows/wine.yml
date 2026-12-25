@@ -1,0 +1,71 @@
+name: Wine runtime
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  IMAGE: ghcr.io/astroneer-cluster/astro-wine
+
+jobs:
+  build:
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        wine: ['10.19', '11.20']
+        platform:
+          - arch: amd64
+            runner: ubuntu-24.04
+          - arch: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.platform.runner }}
+    timeout-minutes: 25
+    env:
+      VERSION: ${{ matrix.wine }}
+      ARCH: ${{ matrix.platform.arch }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Build and initialize Wine
+        run: |
+          docker build --platform "linux/$ARCH" --build-arg "WINE_VERSION=$VERSION" \
+            --build-arg "SOURCE_REVISION=$GITHUB_SHA" -t astro-wine:ci .
+          bash check.sh astro-wine:ci "$VERSION"
+      - name: Upload verified architecture
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          ref="$IMAGE:build-$GITHUB_RUN_ID-$VERSION-$ARCH"
+          docker tag astro-wine:ci "$ref"
+          docker push "$ref"
+
+  publish:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    permissions:
+      packages: write
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Publish both architectures
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          for version in 10.19 11.20; do
+            source="$IMAGE:build-$GITHUB_RUN_ID-$version"
+            ref="$IMAGE:$version-$GITHUB_SHA"
+            docker buildx imagetools create -t "$ref" "$source-amd64" "$source-arm64"
+            docker buildx imagetools inspect --raw "$ref" | jq -e \
+              '[.manifests[].platform | .os + "/" + .architecture] | sort == ["linux/amd64","linux/arm64"]'
+            docker buildx imagetools inspect "$ref" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
