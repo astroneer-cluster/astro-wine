@@ -1,0 +1,2 @@
+# Wine runtime SPEC
+Build an independently maintained Debian trixie Wine base for astro-game-server. Pin and verify Kron4ek TkG WoW64 10.19 and 11.19 and arm64 Box64. Preserve /opt/wine/bin and /usr/local/bin/box64. Test both versions on native amd64 and arm64 with Wine prefix startup and the Rust game image checks. Compare identical disposable worlds under player load, recording average_fps, CPU, save stalls and actual NTsync use. Require Steam join and save recovery before rollout. K3s integration depends on astroneeer-cluster#49.
