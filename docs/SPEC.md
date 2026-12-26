@@ -1,0 +1,30 @@
+# Wine runtime SPEC
+
+This repository builds the Wine base images for [astro-game-server](https://github.com/astroneer-cluster/astro-game-server). An image contains Wine and, on arm64, Box64. The launcher, the game and worlds are not part of it.
+
+## Image contract
+
+| Item | Contract |
+| --- | --- |
+| Base | Debian trixie, pinned by digest |
+| Wine | Kron4ek staging TkG WoW64 builds 10.19 and 11.19, each verified by SHA-256 |
+| Box64 | arm64 only, verified by SHA-256 |
+| Paths | `/opt/wine/bin`, `/usr/local/bin/wine` and on arm64 `/usr/local/bin/box64` |
+| Platforms | `linux/amd64` and `linux/arm64` |
+| Tag | `<Wine version>-<full commit>` |
+
+Wine 11.20 crashes in `wineboot` on both architectures. [Upstream regression](https://github.com/Kron4ek/Wine-Builds/releases/tag/11.20)
+
+## Checks
+
+[check.sh](../check.sh) runs without a network as an unprivileged user. It checks the Wine version, creates a prefix, runs a Windows command and waits until the registry is written. Every pull request and every push to `main` runs it for both versions on native amd64 and arm64 runners.
+
+The [candidate workflow](https://github.com/astroneer-cluster/astro-game-server/actions/workflows/wine-candidates.yml) of astro-game-server builds the game image on both versions and repeats its image and lifecycle checks.
+
+## Publication
+
+A manual run of the [workflow](../.github/workflows/wine.yml) on `main` publishes both versions for both platforms. Pull requests and pushes publish nothing.
+
+## Before a game image uses these images
+
+No released game image uses them yet. The [performance trial](https://github.com/astroneer-cluster/astro-game-server/blob/main/docs/wine-benchmark.md) compares identical disposable worlds under player load and records average FPS, CPU, save stalls and the actual use of NTsync. A rollout also needs a Steam join and a recovered save. Results belong in [astro-wine #1](https://github.com/astroneer-cluster/astro-wine/issues/1). The K3s rollout is tracked in [astroneeer-cluster #49](https://github.com/astroneer-cluster/astroneeer-cluster/issues/49).
