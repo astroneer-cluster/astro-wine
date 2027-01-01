@@ -25,6 +25,8 @@ The [candidate workflow](https://github.com/astroneer-cluster/astro-game-server/
 
 A manual run of the [workflow](../.github/workflows/wine.yml) on `main` publishes each version for both platforms. Pull requests and pushes publish nothing.
 
-## Before a game image uses these images
+## Game image and rollout
 
-No released game image uses them yet. The [performance trial](https://github.com/astroneer-cluster/astro-game-server/blob/main/docs/wine-benchmark.md) compares identical disposable worlds under player load and records average FPS, CPU, save stalls and the actual use of NTsync. A rollout also needs a Steam join and a recovered save. Results belong in [astro-wine #1](https://github.com/astroneer-cluster/astro-wine/issues/1). The K3s rollout is tracked in [astroneeer-cluster #49](https://github.com/astroneer-cluster/astroneeer-cluster/issues/49).
+[Astroneer Game Server v0.1.1](https://github.com/astroneer-cluster/astro-game-server/releases/tag/v0.1.1) uses Wine 11.23 at `sha256:b635b47688d3245e83154538ae4b8452bd5ee26d400a03e82fe67b46d4616caf`.
+
+The [performance trial](https://github.com/astroneer-cluster/astro-game-server/blob/main/docs/wine-benchmark.md) compares identical disposable worlds under player load and records average FPS, CPU, save stalls and the actual use of NTsync. A rollout also needs a Steam join and a recovered save. Results belong in [astro-wine #1](https://github.com/astroneer-cluster/astro-wine/issues/1). The K3s rollout is tracked in [astroneeer-cluster #49](https://github.com/astroneer-cluster/astroneeer-cluster/issues/49).
