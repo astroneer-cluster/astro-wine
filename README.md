@@ -22,11 +22,11 @@ docker pull ghcr.io/astroneer-cluster/astro-wine:11.19-368c45c62e8e68755d0bca62a
 Run these commands on Linux with Docker. They build one version for the architecture of the host.
 
 ```sh
-docker build --build-arg WINE_VERSION=11.19 -t astro-wine:local .
-bash check.sh astro-wine:local 11.19
+docker build --build-arg WINE_VERSION=11.23 -t astro-wine:local .
+bash check.sh astro-wine:local 11.23
 ```
 
-To publish both versions, start the [Wine runtime workflow](https://github.com/astroneer-cluster/astro-wine/actions/workflows/wine.yml) by hand on `main`.
+To publish all three versions, start the [Wine runtime workflow](https://github.com/astroneer-cluster/astro-wine/actions/workflows/wine.yml) by hand on `main`.
 
 ## Documents
 
