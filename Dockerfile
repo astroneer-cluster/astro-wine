@@ -6,6 +6,9 @@ ADD --checksum=sha256:68e0f615621f55c63cfc45c5b5fddca8bdd86de0816a02d51ff7e26a97
 FROM scratch AS wine-11.19
 ADD --checksum=sha256:c6a67b5c4629a72a340d6507e4ab5250ffd96eecb924ecfe4806e8f559160944 https://github.com/Kron4ek/Wine-Builds/releases/download/11.19/wine-11.19-staging-tkg-amd64-wow64.tar.xz /wine.tar.xz
 
+FROM scratch AS wine-11.23
+ADD --checksum=sha256:ff46fd9db0feeeadef682062eabfece270e3ef5da910a7092725a18505c07ab8 https://github.com/Kron4ek/Wine-Builds/releases/download/11.23/wine-11.23-staging-tkg-amd64-wow64.tar.xz /wine.tar.xz
+
 FROM wine-${WINE_VERSION} AS archive
 FROM scratch AS box64
 ADD --checksum=sha256:7505c26b4b93bc1d3e59cab59202278d1853d3c425107815c1913b07c4c76ab3 https://pi-apps-coders.github.io/box64-debs/debian/box64-generic-arm_0.4.5+20261210T215900.f95d1e6-1_arm64.deb /box64.deb

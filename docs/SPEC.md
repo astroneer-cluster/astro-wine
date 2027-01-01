@@ -7,7 +7,7 @@ This repository builds the Wine base images for [astro-game-server](https://gith
 | Item | Contract |
 | --- | --- |
 | Base | Debian trixie, pinned by digest |
-| Wine | Kron4ek staging TkG WoW64 builds 10.19 and 11.19, each verified by SHA-256 |
+| Wine | Kron4ek staging TkG WoW64 builds 10.19, 11.19 and 11.23, each verified by SHA-256 |
 | Box64 | arm64 only, verified by SHA-256 |
 | Paths | `/opt/wine/bin`, `/usr/local/bin/wine` and on arm64 `/usr/local/bin/box64` |
 | Platforms | `linux/amd64` and `linux/arm64` |
@@ -17,13 +17,13 @@ Wine 11.20 crashes in `wineboot` on both architectures. [Upstream regression](ht
 
 ## Checks
 
-[check.sh](../check.sh) runs without a network as an unprivileged user. It checks the Wine version, creates a prefix, runs a Windows command and waits until the registry is written. Every pull request and every push to `main` runs it for both versions on native amd64 and arm64 runners.
+[check.sh](../check.sh) runs without a network as an unprivileged user. It checks the Wine version, creates a prefix, runs a Windows command and waits until the registry is written. Every pull request and every push to `main` runs it for all three versions on native amd64 and arm64 runners.
 
-The [candidate workflow](https://github.com/astroneer-cluster/astro-game-server/actions/workflows/wine-candidates.yml) of astro-game-server builds the game image on both versions and repeats its image and lifecycle checks.
+The [candidate workflow](https://github.com/astroneer-cluster/astro-game-server/actions/workflows/wine-candidates.yml) of astro-game-server checks game images and lifecycle behavior separately from these base image tests.
 
 ## Publication
 
-A manual run of the [workflow](../.github/workflows/wine.yml) on `main` publishes both versions for both platforms. Pull requests and pushes publish nothing.
+A manual run of the [workflow](../.github/workflows/wine.yml) on `main` publishes each version for both platforms. Pull requests and pushes publish nothing.
 
 ## Before a game image uses these images
 
